@@ -2,7 +2,7 @@
 
 A Windows desktop player for your own Yandex Music account. Unofficial, not connected with Yandex.
 
-**Install:** download and run [AlohaMusic-PC-Setup-1.0.0.exe](https://github.com/Freeman-repo/AlohaMusic/releases/download/pc-1.0.0/AlohaMusic-PC-Setup-1.0.0.exe). It installs for your Windows user only, with a desktop and a Start menu shortcut.
+**Install:** download and run [AlohaMusic-PC-Setup-1.0.0.exe](https://github.com/Freeman-repo/AlohaMusic/raw/main/pc/download/AlohaMusic-PC-Setup-1.0.0.exe). It installs for your Windows user only, with a desktop and a Start menu shortcut.
 
 Windows may show "Windows protected your PC", because the app has no paid code-signing certificate. Choose *More info*, then *Run anyway*.
 

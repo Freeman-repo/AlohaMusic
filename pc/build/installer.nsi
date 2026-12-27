@@ -6,6 +6,8 @@ OutFile "..\dist\AlohaMusic-PC-Setup-${VERSION}.exe"
 InstallDir "$LOCALAPPDATA\Programs\AlohaMusic PC"
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
+; A larger dictionary keeps the installer under the 100 MB file limit on GitHub.
+SetCompressorDictSize 128
 BrandingText "AlohaMusic ${VERSION}"
 !define MUI_ICON "icon.ico"
 !define MUI_UNICON "icon.ico"
