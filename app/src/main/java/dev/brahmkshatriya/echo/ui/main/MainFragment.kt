@@ -27,6 +27,10 @@ import dev.brahmkshatriya.echo.utils.ui.UiUtils.dpToPx
 import dev.brahmkshatriya.echo.utils.ui.UiUtils.isRTL
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.drop
+import org.koin.android.ext.android.inject
+import dev.brahmkshatriya.echo.extensions.ExtensionLoader
+import dev.brahmkshatriya.echo.extensions.builtin.Services
 import org.koin.androidx.viewmodel.ext.android.activityViewModel
 import kotlin.math.max
 
@@ -34,6 +38,7 @@ class MainFragment : Fragment() {
 
     private var binding by autoCleared<FragmentMainBinding>()
     private val viewModel by activityViewModel<UiViewModel>()
+    private val extensionLoader by inject<ExtensionLoader>()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
@@ -51,6 +56,10 @@ class MainFragment : Fragment() {
         setupTransition(view)
         applyPlayerBg(view) {
             mainBgDrawable.combine(currentNavBackground) { a, b -> b ?: a }
+        }
+        // The Yandex tab always shows Yandex Music, whatever was picked elsewhere.
+        observe(viewModel.navigation.drop(1)) { nav ->
+            if (nav == Services.NAV_YANDEX) Services.showYandex(extensionLoader)
         }
         observe(viewModel.navigation) {
             val toShow = when (it) {

@@ -9,3 +9,6 @@
 .cxx
 local.properties
 .kotlin
+*.p12
+*.jks
+*.keystore

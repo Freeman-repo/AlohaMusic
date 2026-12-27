@@ -9,37 +9,26 @@ plugins {
 }
 
 val hasGoogleServices = file("google-services.json").exists()
-val gitHash = execute("git", "rev-parse", "HEAD").take(7)
-val gitCount = execute("git", "rev-list", "--count", "HEAD").toInt()
-val version = "3.0.$gitCount"
+// Built on Echo (github.com/brahmkshatriya/echo) at commit f210820.
+val alohaVersionCode = 2
+val alohaVersionName = "1.1.0"
 
 android {
     namespace = "dev.brahmkshatriya.echo"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "dev.brahmkshatriya.echo"
+        applicationId = "app.alohamusic.player"
         minSdk = 24
         targetSdk = 36
-        versionCode = gitCount
-        versionName = "v${version}_$gitHash($gitCount)"
+        versionCode = alohaVersionCode
+        versionName = alohaVersionName
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-            )
-        }
-        create("nightly") {
-            initWith(getByName("release"))
-            applicationIdSuffix = ".nightly"
-            resValue("string", "app_name", "Echo Nightly")
-        }
-        create("stable") {
-            initWith(getByName("release"))
+            isMinifyEnabled = false
+            isShrinkResources = false
         }
     }
 
@@ -65,6 +54,7 @@ kotlin {
 
 dependencies {
     implementation(project(":common"))
+    implementation(project(":yandex"))
     implementation(libs.kotlin.reflect)
     implementation(libs.bundles.androidx)
     implementation(libs.material)
@@ -91,7 +81,3 @@ if (hasGoogleServices) {
     apply(plugin = libs.plugins.gms.get().pluginId)
     apply(plugin = libs.plugins.crashlytics.get().pluginId)
 }
-
-fun execute(vararg command: String): String = providers.exec {
-    commandLine(*command)
-}.standardOutput.asText.get().trim()

@@ -12,6 +12,7 @@ import dev.brahmkshatriya.echo.common.models.Feed.Buttons.Companion.EMPTY
 import dev.brahmkshatriya.echo.common.models.Shelf
 import dev.brahmkshatriya.echo.databinding.FragmentHomeBinding
 import dev.brahmkshatriya.echo.extensions.ExtensionUtils.getAs
+import dev.brahmkshatriya.echo.extensions.builtin.Services
 import dev.brahmkshatriya.echo.extensions.cache.Cached
 import dev.brahmkshatriya.echo.ui.common.GridAdapter.Companion.configureGridLayout
 import dev.brahmkshatriya.echo.ui.common.UiViewModel
@@ -60,14 +61,15 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
         }
         val uiViewModel by activityViewModel<UiViewModel>()
         observe(uiViewModel.navigationReselected) {
-            if (it != 0) return@observe
+            if (it != Services.NAV_YANDEX) return@observe
+            if (Services.showYandex(uiViewModel.extensionLoader)) return@observe
             ExtensionsListBottomSheet.newInstance(ExtensionType.MUSIC)
                 .show(parentFragmentManager, null)
         }
         observe(
             uiViewModel.navigation.combine(feedData.backgroundImageFlow) { a, b -> a to b }
         ) { (curr, bg) ->
-            if (curr != 0) return@observe
+            if (curr != Services.NAV_YANDEX) return@observe
             uiViewModel.currentNavBackground.value = bg
         }
         applyBackPressCallback()

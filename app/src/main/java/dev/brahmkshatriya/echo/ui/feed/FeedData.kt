@@ -169,8 +169,15 @@ data class FeedData(
             emit(getFeedSourceData(loaded))
         }.stateIn(scope, Lazily, null)
 
+    private var shownExtensionId: String? = null
     val pagingFlow =
         cachedFeedTypeFlow.combineTransformLatest(loadedFeedTypeFlow) { cached, loaded ->
+            // Clear the list when the service changes, so an error never sits above the old items.
+            val id = extensionLoader.current.value?.id
+            if (current != null && shownExtensionId != id) {
+                shownExtensionId = id
+                emit(PagedSource.empty())
+            }
             emitAll(PagedSource(loaded, cached).flow)
         }.cachedIn(scope)
 

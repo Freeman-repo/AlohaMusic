@@ -16,6 +16,7 @@ import dev.brahmkshatriya.echo.common.models.Track
 import dev.brahmkshatriya.echo.databinding.DialogMediaMoreBinding
 import dev.brahmkshatriya.echo.download.Downloader
 import dev.brahmkshatriya.echo.extensions.MediaState
+import dev.brahmkshatriya.echo.extensions.builtin.Services
 import dev.brahmkshatriya.echo.extensions.builtin.offline.OfflineExtension
 import dev.brahmkshatriya.echo.extensions.builtin.unified.UnifiedExtension.Companion.EXTENSION_ID
 import dev.brahmkshatriya.echo.ui.common.FragmentUtils.openFragment
@@ -218,7 +219,7 @@ class MediaMoreBottomSheet : BottomSheetDialogFragment(R.layout.dialog_media_mor
             else -> downloads.any { it.context?.itemId == item.id }
         }
         val downloadable =
-            state != null && client is TrackClient && state.item.extras[EXTENSION_ID] != OfflineExtension.metadata.id
+            state != null && client is TrackClient && !Services.isStreamOnly(extensionId) && state.item.extras[EXTENSION_ID] != OfflineExtension.metadata.id
 
         listOfNotNull(
             if (downloadable) button(

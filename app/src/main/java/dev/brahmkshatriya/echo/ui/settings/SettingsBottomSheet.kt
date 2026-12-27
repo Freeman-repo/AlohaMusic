@@ -165,7 +165,7 @@ class SettingsBottomSheet : BottomSheetDialogFragment(R.layout.dialog_settings) 
             text = version
             setOnClickListener {
                 val info = buildString {
-                    appendLine("Echo Version: $version")
+                    appendLine("AlohaMusic version: $version (based on Echo)")
                     appendLine("Device: $BRAND $DEVICE")
                     appendLine("Architecture: ${getArch()}")
                     appendLine("OS Version: $CODENAME $RELEASE ($SDK_INT)")

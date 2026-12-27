@@ -1,6 +1,8 @@
 package dev.brahmkshatriya.echo.extensions
 
 import androidx.annotation.OptIn
+import dev.brahmkshatriya.echo.extension.YandexMusicExtension
+import dev.brahmkshatriya.echo.extensions.builtin.Services
 import androidx.core.content.edit
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.cache.SimpleCache
@@ -76,6 +78,7 @@ class ExtensionLoader(
     val fileIgnoreFlow = MutableSharedFlow<File?>()
     private val repository = CombinedRepository(
         scope, app.context, fileIgnoreFlow, parser,
+        Services.yandex to lazy { YandexMusicExtension() },
         UnifiedExtension.metadata to unified,
         OfflineExtension.metadata to lazy { OfflineExtension(app.context) },
 //        TestExtension.metadata to lazy { TestExtension() },

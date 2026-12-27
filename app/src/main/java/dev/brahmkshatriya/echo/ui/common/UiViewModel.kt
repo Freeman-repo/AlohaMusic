@@ -59,7 +59,7 @@ import kotlin.math.min
 
 class UiViewModel(
     context: Context,
-    extensionLoader: ExtensionLoader,
+    val extensionLoader: ExtensionLoader,
     private val playerState: PlayerState
 ) : ViewModel() {
 
@@ -80,7 +80,10 @@ class UiViewModel(
     }
 
     var currentAppColor: String? = null
-    val navigation = MutableStateFlow(context.getFromCache("main_nav") ?: 0).also { flow ->
+    val navigation = MutableStateFlow(
+        // Version 1.0.0 had a fourth tab. Fall back to the first one if it was the last tab used.
+        context.getFromCache<Int>("main_nav")?.takeIf { it in 0..2 } ?: 0
+    ).also { flow ->
         viewModelScope.launch { flow.collect { context.saveToCache("main_nav", it) } }
     }
     val selectedSettingsTab = MutableStateFlow(0)

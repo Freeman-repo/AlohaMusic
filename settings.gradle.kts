@@ -22,7 +22,8 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Echo"
+rootProject.name = "AlohaMusic"
 include(":app")
 include(":common")
+include(":yandex")
  

@@ -1,21 +1,39 @@
-# Echo: Music Player
+# AlohaMusic
 
-<p>
-An Extension-based Music Player for Android, designed with a clean and intuitive UI.
-</p>
+An Android music player with Yandex Music built in. Based on [Echo](https://github.com/brahmkshatriya/echo).
 
-> [!NOTE]
-> The developer of this application is not liable for any misuse or legal issues arising from its
-> use and is not affiliated with any content providers. This application hosts zero content.
->
-> Echo is intended for offline use only by default; the user manages any external sources. Echo does
-> not condone or supports piracy.
+**Download:** [AlohaMusic-1.1.0.apk](https://github.com/Freeman-repo/AlohaMusic/raw/main/apk/AlohaMusic-1.1.0.apk) (Android 7 or newer)
 
-## Development
-The focus of the app has now been shifted to be [Multiplatform](https://github.com/brahmkshatriya/echo/tree/compose) (using compose). That means Echo Desktop and a remake of Android app is under development. If you still want to download the old version, you can look around in the discord server.
+SHA-256: `304dc8ecf058b0a63c376f681f2006bd09c5bf8823670ea518b1a777b8ae1d4d`
 
-## Official Communities
+## What it does
 
-Join our communities to stay updated and contribute to the discussion:
+- A Yandex tab, search and library, using your own Yandex Music account. What you can play depends on your Yandex plan.
+- Other sources through Echo extensions.
+- Streaming only for Yandex: there is no download button.
 
-<a href="https://discord.gg/J3WvbBUU8Z" style="margin-right: 10px; display: inline-block;"><img src="https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/discord-round-color-icon.png" alt="Discord" height="40" style="vertical-align: middle;"></a>
+AlohaMusic is an unofficial app. It is not made or approved by Yandex or by the Echo developers, and it can stop working if Yandex changes its service.
+
+## Changes from Echo
+
+- App ID `app.alohamusic.player`, name, icon and colors.
+- `yandex/`: the Yandex Music extension, built in. Its alternative song source (FckCensor) and lossless playback were removed.
+- The Home tab became the Yandex tab.
+- Echo's own GitHub workflows and issue templates were removed.
+
+The full commit history of Echo is kept. AlohaMusic starts after commit `f210820`.
+
+## Build
+
+Needs JDK 17 and the Android SDK (platform 36).
+
+    ./gradlew :yandex:test :app:assembleRelease
+
+The result is unsigned. Sign it with your own key using `zipalign` and `apksigner`.
+
+## Credits and license
+
+- **Echo** by Shivam (brahmkshatriya) and contributors: Unabandon Public License, which is GPL-3.0 plus public source. See [LICENSE.md](LICENSE.md).
+- **[Yandex Music extension for Echo](https://github.com/bronenosez1337/echo-yandex-music-extension)** by bronenosez1337, commit `3bcb4f0`: GPL-3.0. See [yandex/LICENSE](yandex/LICENSE).
+
+AlohaMusic is shared under the same terms.
