@@ -1,10 +1,15 @@
 # AlohaMusic
 
-An Android music player with Yandex Music built in. Based on [Echo](https://github.com/brahmkshatriya/echo).
+A music player for Android and Windows with Yandex Music built in. The Android app is based on [Echo](https://github.com/brahmkshatriya/echo).
 
-**Download:** [AlohaMusic-1.1.0.apk](https://github.com/Freeman-repo/AlohaMusic/raw/main/apk/AlohaMusic-1.1.0.apk) (Android 7 or newer)
+**Android:** [AlohaMusic-1.1.0.apk](https://github.com/Freeman-repo/AlohaMusic/raw/main/apk/AlohaMusic-1.1.0.apk) (Android 7 or newer)
 
-SHA-256: `304dc8ecf058b0a63c376f681f2006bd09c5bf8823670ea518b1a777b8ae1d4d`
+**Windows:** [AlohaMusic-PC-Setup-1.0.0.exe](https://github.com/Freeman-repo/AlohaMusic/releases/download/pc-1.0.0/AlohaMusic-PC-Setup-1.0.0.exe) (64-bit Windows 10 or newer, code in [`pc`](pc))
+
+SHA-256:
+
+- APK: `304dc8ecf058b0a63c376f681f2006bd09c5bf8823670ea518b1a777b8ae1d4d`
+- Windows installer: `68fa8da731050c3e6252e01c75f43c85da0f8678aaa28c3cc75954f7331fa4f3`
 
 ## What it does
 

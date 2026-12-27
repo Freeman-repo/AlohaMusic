@@ -1,0 +1,45 @@
+{
+  "name": "alohamusic-pc",
+  "productName": "AlohaMusic",
+  "version": "1.0.0",
+  "description": "Yandex Music player for Windows",
+  "author": "Freeman-repo",
+  "license": "GPL-3.0-only",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/unit.test.js",
+    "dist": "electron-builder --win dir --x64",
+    "e2e": "node test/e2e.js"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "playwright-core": "^1.66.1",
+    "resedit": "^3.1.1"
+  },
+  "build": {
+    "appId": "app.alohamusic.pc",
+    "productName": "AlohaMusic",
+    "files": [
+      "src/**/*",
+      "LICENSE",
+      "package.json"
+    ],
+    "electronLanguages": [
+      "en-US",
+      "ru",
+      "he"
+    ],
+    "afterPack": "build/after-pack.js",
+    "publish": null,
+    "win": {
+      "target": [
+        "dir"
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false
+    }
+  }
+}
